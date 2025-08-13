@@ -1,0 +1,23 @@
+from tkinter import*
+from time import strftime
+from tkinter.ttk import*
+import random
+
+window = Tk()
+window.title('Clock')
+mylist = ['red', 'blue', 'green', 'yellow', 'purple', 'pink', 'orange', 'black', 'white']
+
+def time():
+    a = strftime('%H:%M:%S %p')
+    l1.config(text = a)
+    l1.after(1000, time)
+    l1.config(foreground = random.choice(mylist))
+    l1.config(background = random.choice(mylist))
+
+l1 = Label(window, font = ('Calibri', 40, 'bold'), foreground = 'white', background = 'orange')
+l2 = Label(window, text = 'My Digital Clock')
+l1.pack(anchor = 'center')
+l2.pack()
+time()
+
+window.mainloop()
